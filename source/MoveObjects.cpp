@@ -1,12 +1,16 @@
 #include "MoveObjects.h"
-Circle::Circle(float x1, float y1,int sw1,int sh1) {
+Circle::Circle(float x1, float y1) {
 
-	int sw = sw1;
-	int sh = sh1;
+	sw = GetScreenWidth();
+	sh = GetScreenHeight();
+	BounceCounter = 0;
 
-	vel={200, 150};
+	vel={250, 150};
 	pos = {x1,y1};
 	SemiTrans = { 0, 255, 0, 150 };
+
+	BounceX = false;
+	BounceY = false;
 };
 //actualiza la posiscion
 void Circle::Move() {
@@ -23,10 +27,29 @@ void Circle::Draw() {
 void Circle::Update() {
 	Move();
 	Draw();
-	if (pos.x == sw - 20 || pos.x == sh+20) {
-		vel.x *= -1;
+	//GetTime lo voy a usar para que el bool no cambie entre frames y igualmente me cuente mas de un rebote por rebote real en el borde(lo probe solo y funciona pero cada tanto cuenta mas de 1)
+	float TimeX = GetTime();
+	float TimeY = GetTime();
+	float Timer = 0.5;
+	//20 es el tamaño del circulo, si no cambiarlo o armar una variable para el tamaño
+	if (pos.x <= 20 || pos.x >= sw-20) {
+		if (BounceX == false) {
+			vel.x *= -1;
+			BounceCounter++;
+			BounceX = true;
+		}
 	}
-	if (pos.y == sh - 20 || pos.y == sh+20) {
-		vel.y *= -1;
+	else if(TimeX>Timer) {
+		BounceX = false;
+	}
+
+	if (pos.y <= 20 || pos.y >= sh-20) {
+		if (BounceY == false) {
+			vel.y *= -1;
+			BounceCounter++;
+		}
+	}
+	else if (TimeY > Timer) {
+		BounceY = false;
 	}
 }

@@ -8,6 +8,12 @@ private:
 	//bordes para el rebote
 	int sw;
 	int sh;
+
+	int BounceCounter;
+	//bool para que la condicion de rebote no se tome mas de una vez por cada vez que rebota
+	bool BounceX;
+	bool BounceY;
+
 	//posicion y veloxidad (xy)
 	Vector2 pos;
 	Vector2 vel;
@@ -18,6 +24,10 @@ private:
 	void Draw();
 	
 public:
-	Circle(float x, float y,int sw, int sh);
+	Circle(float x1, float y1);
+
+	Vector2 getpos() { return pos; }
+	int getBounceCounter(){ return BounceCounter; }
+
 	void Update();
 };
